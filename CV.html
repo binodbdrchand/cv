@@ -1,0 +1,437 @@
+<title>Binod Bdr. Chand</title>
+<style>
+  :root {
+    --paper: #fbfcfe;
+    --ink: #1b232c;
+    --rule: #dce3ea;
+    --muted: #5c6773;
+    --accent: #1f6fc4;
+    --accent-2: #164e8f;
+    --chip-bg: #f6efe2;
+    --chip-border: #e3d6bf;
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, "Times New Roman", serif;
+    --mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, "Courier New", monospace;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --paper: #171b21;
+      --ink: #e7ebef;
+      --rule: #2b333c;
+      --muted: #93a0ac;
+      --chip-bg: #2b2620;
+      --chip-border: #3d3527;
+    }
+  }
+  :root[data-theme="dark"] {
+    --paper: #171b21;
+    --ink: #e7ebef;
+    --rule: #2b333c;
+    --muted: #93a0ac;
+    --chip-bg: #2b2620;
+    --chip-border: #3d3527;
+  }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--serif);
+    font-size: 15px;
+    line-height: 1.45;
+  }
+
+  .sheet {
+    max-width: 52rem;
+    margin: 2rem auto 4rem;
+    padding: 0 1.5rem;
+  }
+
+  h1, h2, h3 { text-wrap: balance; margin: 0; }
+  a { color: var(--accent); text-decoration: none; border-bottom: 1px solid currentColor; }
+  ul { padding-left: 1.15rem; margin: 0.5rem 0 0; }
+  li { margin-bottom: 0.26rem; }
+  li:last-child { margin-bottom: 0; }
+
+  /* ================= HEADER ================= */
+  .header { display: flex; gap: 1.4rem; align-items: center; }
+
+  .header-photo {
+    width: 5rem;
+    height: 5rem;
+    flex: none;
+    border-radius: 6px;
+    overflow: hidden;
+    border: 1px solid var(--rule);
+  }
+  .header-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+  .header-text { flex: 1; }
+  .header h1 { font-size: 1.9rem; font-weight: 600; }
+
+  .header-tagline {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--accent-2);
+    margin-top: 0.25rem;
+  }
+  .header-edu {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    color: var(--muted);
+    margin-top: 0.2rem;
+  }
+
+  .contact-grid {
+    display: flex;
+    justify-content: space-between;
+    gap: 2rem;
+    margin-top: 0.6rem;
+    font-family: var(--mono);
+    font-size: 0.76rem;
+    color: var(--muted);
+  }
+  .contact-grid > div { display: flex; flex-direction: column; gap: 0.25rem; }
+  .contact-item { display: flex; align-items: baseline; gap: 0.4em; white-space: nowrap; }
+  .contact-item .dot { color: var(--accent); }
+  .contact-item b { color: var(--ink); font-weight: 600; min-width: 4.4rem; }
+
+  .header-rule { margin-top: 2rem; border: none; border-top: 2px solid var(--ink); }
+
+  /* ================= SECTIONS ================= */
+  .main-section { margin-top: 1.5rem; }
+
+  .main-label {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-family: var(--mono);
+    font-size: 0.76rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent-2);
+  }
+  .main-label::before {
+    content: "";
+    width: 0.78rem;
+    height: 0.78rem;
+    background: var(--accent);
+    border-radius: 2px;
+    flex: none;
+  }
+  .main-label::after { content: ""; flex: 1; height: 1px; background: var(--rule); }
+  .main-label { break-after: avoid-page; }
+
+  .lede { font-size: 1.1rem; line-height: 1.4; margin-top: 2rem; }
+  .lede .accent { color: var(--accent); font-weight: 700; }
+
+  /* skills */
+  .comp-grid { margin-top: 0.9rem; display: grid; row-gap: 0.42rem; }
+  .comp-row { display: grid; grid-template-columns: 8.5rem 1fr; column-gap: 0.8rem; align-items: baseline; }
+  .comp-row dt {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .chips { display: flex; flex-wrap: wrap; gap: 0.3rem; }
+  .chip {
+    font-family: var(--mono);
+    font-size: 0.74rem;
+    background: var(--chip-bg);
+    border: 1px solid var(--chip-border);
+    border-radius: 3px;
+    padding: 0.04rem 0.4rem;
+    white-space: nowrap;
+  }
+
+  /* timeline */
+  .timeline { margin-top: 0.9rem; }
+  .job {
+    position: relative;
+    padding-left: 1.5rem;
+    padding-bottom: 1.1rem;
+    border-left: 2px solid var(--rule);
+    break-inside: avoid;
+  }
+  .job + .job { margin-top: 1.1rem; }
+  .job:last-child { border-left: 2px solid transparent; padding-bottom: 0; }
+  .job::before {
+    content: "";
+    position: absolute;
+    left: -5px;
+    top: 0.22rem;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--paper);
+    border: 2px solid var(--accent);
+  }
+
+  .job-head { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; flex-wrap: wrap; }
+  .job-title { font-size: 1.05rem; font-weight: 700; }
+  .job-meta { font-family: var(--mono); font-size: 0.72rem; color: var(--muted); white-space: nowrap; }
+  .job-company { color: var(--muted); font-size: 0.9rem; margin-top: 0.02rem; }
+  .role-row { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-top: 0.15rem; }
+  .role-row + .role-row { margin-top: 0.1rem; }
+  .role-row span:first-child { font-weight: 700; }
+  .role-row span:last-child { font-family: var(--mono); font-size: 0.72rem; color: var(--muted); white-space: nowrap; }
+
+  .project { margin-top: 0.4rem; }
+  .project-name { font-weight: 700; font-size: 0.95rem; color: var(--accent-2); }
+  .project ul { margin-top: 0.25rem; }
+
+  .tag-row { display: flex; flex-wrap: wrap; gap: 0.3rem; margin-top: 0.35rem; }
+  .tag-row + .tag-row { margin-top: 0.3rem; }
+  .job > :last-child { margin-bottom: 0; }
+  .tag-row .chip { font-size: 0.7rem; }
+
+  .edu-list { list-style: none; margin: 0.8rem 0 0; padding: 0; }
+  .edu-list li { display: flex; justify-content: space-between; gap: 1rem; }
+  .edu-list .name { font-weight: 600; }
+  .edu-list .meta { font-family: var(--mono); font-size: 0.76rem; color: var(--muted); white-space: nowrap; }
+
+  footer.note { display: none; }
+
+  @media print {
+    @page { margin: 0.4in 0.5in; }
+    body { background: #fff; font-size: 10.8pt; -webkit-print-color-adjust: exact; print-color-adjust: exact; orphans: 1; widows: 1; }
+    .sheet { max-width: none; margin: 0; padding: 0; }
+    .main-section { margin-top: 0.8rem; }
+    .timeline { margin-top: 0.5rem; }
+    .job { padding-bottom: 0.9rem; break-inside: auto; page-break-inside: auto; }
+    .job + .job { margin-top: 1.1rem; }
+    .job-keep { break-inside: avoid; page-break-inside: avoid; }
+    .project { margin-top: 0.35rem; break-inside: avoid; page-break-inside: avoid; }
+    .project ul { margin-top: 0.2rem; }
+    ul { break-inside: auto; page-break-inside: auto; }
+    li { break-inside: avoid; page-break-inside: avoid; }
+    .tag-row { display: inline-block; width: 100%; vertical-align: top; margin-top: 0.3rem; break-inside: avoid; page-break-inside: avoid; }
+    .job-head, .job-company, .role-row { break-after: avoid; page-break-after: avoid; }
+    .job-company, .role-row { break-before: avoid; page-break-before: avoid; }
+    .tag-row .chip { display: inline-block; margin: 0 0.3rem 0.3rem 0; }
+    .main-label { break-after: auto; }
+  }
+</style>
+
+<div class="sheet">
+
+  <div class="header">
+    <div class="header-photo">
+      <img src="data:image/jpeg;base64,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" alt="Photo of Binod Bdr. Chand">
+    </div>
+    <div class="header-text">
+      <h1>Binod Bdr. Chand</h1>
+      <div class="header-tagline">Software Engineer | Full-Stack, Enterprise Systems &amp; AI Solutions</div>
+      <div class="header-edu">B.E., Computer Engineering &mdash; Kathmandu University, Nepal (2006)</div>
+      <div class="contact-grid">
+        <div class="left">
+          <div class="contact-item"><span class="dot">&bull;</span><b>Email</b><a href="mailto:binodbdrchand@gmail.com">binodbdrchand@gmail.com</a></div>
+          <div class="contact-item"><span class="dot">&bull;</span><b>Location</b>Kathmandu, Nepal</div>
+          <div class="contact-item"><span class="dot">&bull;</span><b>LinkedIn</b><a href="https://www.linkedin.com/in/binod-bdr-chand" target="_blank">linkedin.com/in/binod-bdr-chand</a></div>
+        </div>
+        <div class="right">
+          <div class="contact-item"><span class="dot">&bull;</span><b>Mobile</b>+977 9869421093</div>
+          <div class="contact-item"><span class="dot">&bull;</span><b>DOB</b>27 Dec 1974</div>
+          <div class="contact-item"><span class="dot">&bull;</span><b>GitHub</b><a href="https://github.com/binodbdrchand" target="_blank">github.com/binodbdrchand</a></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <hr class="header-rule">
+
+  <p class="lede">Software engineer with <span class="accent">over a decade</span> of experience architecting and
+    delivering end-to-end enterprise systems &mdash; spanning full-stack development, cloud and identity
+    integration, and AI-powered solutions. Proven at translating complex business requirements into secure,
+    scalable, maintainable solutions and at leading technical initiatives from architecture through to
+    production. Strong across backend and frontend, database design, API integration, and intelligent
+    automation, with the agility to adapt across technologies and industries. Consistently focused on practical
+    problem-solving, software quality, and reliable, business-driving delivery.</p>
+
+  <div class="main-section" style="margin-top: 2.9rem;">
+    <div class="main-label">Skills</div>
+    <div class="comp-grid">
+      <div class="comp-row"><dt>Languages</dt><div class="chips"><span class="chip">Python</span><span class="chip">Java</span><span class="chip">JavaScript/TypeScript</span><span class="chip">C#</span></div></div>
+      <div class="comp-row"><dt>Frameworks</dt><div class="chips"><span class="chip">FastAPI</span><span class="chip">Spring Boot</span><span class="chip">React</span><span class="chip">Express.js</span><span class="chip">ASP.NET / Core</span></div></div>
+      <div class="comp-row"><dt>Databases</dt><div class="chips"><span class="chip">PostgreSQL</span><span class="chip">SQL Server</span><span class="chip">MySQL</span><span class="chip">MongoDB</span></div></div>
+      <div class="comp-row"><dt>Cloud &amp; IAM</dt><div class="chips"><span class="chip">AWS</span><span class="chip">Azure</span><span class="chip">Okta</span><span class="chip">Auth0</span><span class="chip">MuleSoft</span></div></div>
+      <div class="comp-row"><dt>Platforms</dt><div class="chips"><span class="chip">Windows</span><span class="chip">Linux</span><span class="chip">Docker</span><span class="chip">Kubernetes</span></div></div>
+      <div class="comp-row"><dt>Version Control</dt><div class="chips"><span class="chip">Git</span><span class="chip">GitHub</span><span class="chip">GitLab</span><span class="chip">BitBucket</span></div></div>
+      <div class="comp-row"><dt>CI/CD</dt><div class="chips"><span class="chip">GitHub Actions</span><span class="chip">GitLab CI</span><span class="chip">BitBucket Pipelines</span></div></div>
+      <div class="comp-row"><dt>Agile &amp; PM</dt><div class="chips"><span class="chip">Scrum</span><span class="chip">Kanban</span><span class="chip">JIRA</span><span class="chip">Trello</span></div></div>
+      <div class="comp-row"><dt>Principles</dt><div class="chips"><span class="chip">OOP / FP</span><span class="chip">SOLID</span><span class="chip">Design Patterns</span><span class="chip">TDD</span><span class="chip">BDD</span></div></div>
+      <div class="comp-row"><dt>GenAI</dt><div class="chips"><span class="chip">RAG</span><span class="chip">Fine-tuning (LoRA / QLoRA)</span><span class="chip">Embeddings &amp; vector search</span><span class="chip">Document AI / OCR</span></div></div>
+      <div class="comp-row"><dt>Agentic Systems</dt><div class="chips"><span class="chip">Agent development (LangChain)</span><span class="chip">Agentic coding (Claude Code, OpenCode)</span><span class="chip">LLM orchestration</span><span class="chip">MCP</span></div></div>
+      <div class="comp-row"><dt>AI Platforms</dt><div class="chips"><span class="chip">Claude</span><span class="chip">AWS Bedrock</span><span class="chip">Azure AI Foundry</span><span class="chip">Local LLM inference</span></div></div>
+    </div>
+  </div>
+
+  <div class="main-section">
+    <div class="main-label" style="break-before: page;">Professional Experience</div>
+
+    <div class="timeline">
+
+      <div class="job">
+        <div class="job-head">
+          <div class="job-title">APLX / AuditPartnership</div>
+          <div class="job-meta"></div>
+        </div>
+        <div class="job-company">Kathmandu, Nepal</div>
+        <div class="role-row">
+          <span style="font-weight:700;">Contract (Part-Time)</span>
+          <span style="font-family:var(--mono);font-size:0.72rem;color:var(--muted);white-space:nowrap;">June 2026 &ndash; September 2026</span>
+        </div>
+        <div class="role-row">
+          <span style="font-weight:700;">Senior Software Engineer &mdash; Full-Time</span>
+          <span style="font-family:var(--mono);font-size:0.72rem;color:var(--muted);white-space:nowrap;">Dec 2025 &ndash; June 2026</span>
+        </div>
+        <div class="project">
+          <div class="project-name">Document Extraction Pipeline</div>
+          <ul>
+            <li>Engineered a deterministic, fully auditable ETL pipeline transforming supplier PDF, Excel, and image statements into reconciliation-ready structured data.</li>
+            <li>Developed a computer vision-based template-matching engine that auto-detects supplier layouts and extracts structured fields across merged cells, multi-sheet workbooks, and legacy document formats.</li>
+            <li>Extracted text and layout from heterogeneous supplier documents using Tesseract OCR, Camelot, PyMuPDF and pdfplumber, and vision LLMs.</li>
+            <li>Implemented row-level data quality gates (footer detection, balance reconciliation, merged-row detection) to enforce schema validation and data integrity before downstream processing.</li>
+            <li>Architected a React-based template authoring and validation interface, backed by a FastAPI/SQLAlchemy RESTful API service layer.</li>
+          </ul>
+          <div class="tag-row">
+            <span class="chip">Python</span><span class="chip">FastAPI</span><span class="chip">React</span><span class="chip">OCR</span><span class="chip">SQL Server</span><span class="chip">Claude Code</span><span class="chip">MCP</span>
+          </div>
+        </div>
+        <div class="project">
+          <div class="project-name">End-to-End Invoice Extraction &amp; Mapping System</div>
+          <ul>
+            <li>Architected an end-to-end document extraction pipeline orchestrating multiple local models across classification, extraction, mapping, and validation stages.</li>
+            <li>Designed modular LLM orchestration with agent/tool integration for content parsing, data cleaning, and normalization, optimized for private, quantized (GGUF) inference.</li>
+          </ul>
+          <div class="tag-row">
+            <span class="chip">Python</span><span class="chip">FastAPI</span><span class="chip">OCR</span><span class="chip">llama.cpp</span><span class="chip">vLLM</span><span class="chip">Claude Code</span><span class="chip">MCP</span>
+          </div>
+        </div>
+        <div class="project">
+          <div class="project-name">Additional Responsibilities</div>
+          <ul>
+            <li>Led enterprise AI initiatives including document parsing, RAG pipeline development, model fine-tuning, and LLM integration across business automation workflows.</li>
+            <li>Designed and developed .NET 8 web applications on an existing enterprise system (SQL Server), with secure, scalable integration patterns and RESTful API design.</li>
+          </ul>
+          <div class="tag-row">
+            <span class="chip">C#</span><span class="chip">TypeScript</span><span class="chip">React</span><span class="chip">SQL Server</span><span class="chip">Azure</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="job">
+        <div class="job-head">
+          <div class="job-title">BeyondID</div>
+          <div class="job-meta"></div>
+        </div>
+        <div class="job-company">Kathmandu, Nepal</div>
+        <div class="role-row">
+          <span style="font-weight:700;">Senior Software Engineer</span>
+          <span style="font-family:var(--mono);font-size:0.72rem;color:var(--muted);white-space:nowrap;">December 2021 &ndash; 2025</span>
+        </div>
+        <div class="project">
+          <div class="project-name">AI Chatbot Platform (Org-wide LLM Proxy)</div>
+          <ul>
+            <li>Architected a FastAPI backend proxying one LLM/API account org-wide, with ChromaDB semantic search and ingestion for PDFs, Office docs, and scans.</li>
+            <li>Ran LLM inference through AWS Bedrock and serverless AWS Lambda functions for scalable document processing.</li>
+            <li>Built custom AI agents in pure Python &mdash; orchestrating model calls and tool use &mdash; before agentic tooling like Claude Code existed.</li>
+          </ul>
+          <div class="tag-row">
+            <span class="chip">Python</span><span class="chip">FastAPI</span><span class="chip">Okta</span><span class="chip">AWS Bedrock</span><span class="chip">PostgreSQL</span><span class="chip">ChromaDB</span><span class="chip">MCP</span>
+          </div>
+        </div>
+        <div class="project">
+          <div class="project-name">Identity &amp; Access Management (CIAM)</div>
+          <ul>
+            <li>Engineered SCIM identity management on AWS; led Okta&ndash;MuleSoft CIAM integration (provisioning, SSO).</li>
+            <li>Served as a forward deployed engineer on multiple CIAM projects, delivering customer identity and access management solutions.</li>
+            <li>Certifications: Okta Certified Professional (valid to Nov 2028); Okta Certified Administrator (valid to Nov 2028); Auth0 Fundamentals Specialist.</li>
+          </ul>
+          <div class="tag-row">
+            <span class="chip">Java</span><span class="chip">TypeScript</span><span class="chip">C#</span><span class="chip">Spring Boot</span><span class="chip">React</span><span class="chip">Express.js</span><span class="chip">ASP.NET Core</span><span class="chip">SQL Server</span><span class="chip">MySQL</span><span class="chip">AWS</span><span class="chip">Azure</span><span class="chip">Okta</span><span class="chip">Auth0</span><span class="chip">MuleSoft</span><span class="chip">SCIM</span><span class="chip">BitBucket</span><span class="chip">BitBucket Pipelines</span><span class="chip">GitHub Actions</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="job job-keep">
+        <div class="job-head">
+          <div class="job-title">Aayulogic</div>
+          <div class="job-meta"></div>
+        </div>
+        <div class="job-company">Kathmandu, Nepal</div>
+        <div class="role-row">
+          <span style="font-weight:700;">Senior Executive</span>
+          <span style="font-family:var(--mono);font-size:0.72rem;color:var(--muted);white-space:nowrap;">January 2018 &ndash; August 2018</span>
+        </div>
+        <ul>
+          <li>Oversaw end-to-end development of HRM and CMS platforms (Django, Vue.js) with PostgreSQL, optimizing database performance and application security.</li>
+          <li>Coordinated front-end and back-end API integration to streamline business processes; collaborated with product stakeholders via JIRA and GitHub.</li>
+        </ul>
+        <div class="tag-row">
+          <span class="chip">Django</span><span class="chip">Vue.js</span><span class="chip">PostgreSQL</span><span class="chip">JIRA</span><span class="chip">GitHub</span>
+        </div>
+      </div>
+
+      <div class="job">
+        <div class="job-head">
+          <div class="job-title">Verisk Information Technologies / Verisk Nepal</div>
+          <div class="job-meta"></div>
+        </div>
+        <div class="job-company">Kathmandu, Nepal</div>
+        <div class="role-row">
+          <span style="font-weight:700;">Software Engineer</span>
+          <span style="font-family:var(--mono);font-size:0.72rem;color:var(--muted);white-space:nowrap;">Jun 2011 &ndash; Jul 2012</span>
+        </div>
+        <div class="role-row">
+          <span style="font-weight:700;">Senior Software Engineer</span>
+          <span style="font-family:var(--mono);font-size:0.72rem;color:var(--muted);white-space:nowrap;">Aug 2012 &ndash; Oct 2017</span>
+        </div>
+        <ul>
+          <li>Delivered Tier 3 production support for RegsData and Strategic Analytics platforms; developed internal tooling in PHP, Perl, and JavaScript.</li>
+          <li>Managed code repositories, version control, and issue tracking via TFS and JIRA.</li>
+          <li>Led development of VCOMP, an insurance claims processing system (ASP.NET MVC, SQL Server), with T-SQL/SSIS-based ETL data processing.</li>
+          <li>Established BDD-based automated testing frameworks with SpecFlow; managed version control and project tracking via Active Collab and SVN.</li>
+          <li>Prototyped ISO ClaimSearch mobile applications (Objective-C, Java, Cocoa, jQuery Mobile) using Xcode and Android Studio, improving cross-platform UI/UX.</li>
+          <li>Spearheaded Metro2 credit reporting software, enhancing reporting accuracy and processing throughput; administered SQL Server databases including T-SQL and SSRS reporting.</li>
+          <li>Translated business requirements into technical specifications; mentored junior engineers through code reviews and debugging sessions.</li>
+        </ul>
+        <div class="tag-row">
+          <span class="chip">PHP</span><span class="chip">Perl</span><span class="chip">JavaScript</span><span class="chip">TFS</span><span class="chip">JIRA</span><span class="chip">MySQL</span><span class="chip">ASP.NET MVC</span><span class="chip">SQL Server</span><span class="chip">T-SQL</span><span class="chip">SSIS</span><span class="chip">SpecFlow</span><span class="chip">SVN</span><span class="chip">Trello</span><span class="chip">Objective-C</span><span class="chip">Java</span><span class="chip">Cocoa</span><span class="chip">jQuery Mobile</span><span class="chip">Xcode</span><span class="chip">Android Studio</span><span class="chip">MongoDB</span><span class="chip">SSRS</span><span class="chip">Docker</span><span class="chip">GitLab</span><span class="chip">GitLab CI</span>
+        </div>
+      </div>
+
+      <div class="job">
+        <div class="job-head">
+          <div class="job-title">Gurkha Development Bank (Nepal) Ltd.</div>
+          <div class="job-meta"></div>
+        </div>
+        <div class="job-company">Kathmandu, Nepal</div>
+        <div class="role-row">
+          <span style="font-weight:700;">IT Administrator</span>
+          <span style="font-family:var(--mono);font-size:0.72rem;color:var(--muted);white-space:nowrap;">March 2008 &ndash; June 2011</span>
+        </div>
+        <ul>
+          <li>Administered enterprise network, server, and database (RAID 5) infrastructure across Linux, BSD, and Windows Server.</li>
+          <li>Established backup, HA, and security protocols; provided org-wide endpoint and desktop support.</li>
+          <li>Managed end-to-end ATM operations: card lifecycle, transaction processing, and claims reconciliation.</li>
+          <li>Administered E-Banking and SMS alert systems; trained staff on core banking platforms.</li>
+          <li>Deployed branch network infrastructure and managed IT procurement.</li>
+        </ul>
+        <div class="tag-row">
+          <span class="chip">Linux</span><span class="chip">BSD</span><span class="chip">Windows Server 2000/2003</span><span class="chip">RAID 5</span><span class="chip">SQL Server</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <footer class="note"></footer>
+</div>
